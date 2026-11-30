@@ -109,7 +109,15 @@ PROYECTO_RX_INTEGRADO/
 └── pruebas/
 ```
 
-## 6. Seguridad
+## 6. Publicación web
+
+El repositorio incluye `../render.yaml` y este directorio incluye un `Dockerfile` para publicar la plataforma completa en Render como una aplicación pública. En Render, crea un **Blueprint** desde este repositorio y confirma la configuración. El servicio necesita un plan con memoria suficiente para PyTorch; la configuración propone `Standard`, que puede tener costo. Revisa el precio mostrado por Render antes de crear el servicio.
+
+La página queda accesible para cualquiera que tenga el enlace. Para habilitar el asistente Gemini y la generación de imágenes, configura `GEMINI_API_KEY`, `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` como variables privadas en Render. Son opcionales: sin ellas, el resto de la plataforma sigue disponible. Render asigna la URL pública al terminar el despliegue.
+
+La primera carga de los modelos TorchXRayVision puede tardar mientras se descargan los pesos. Las imágenes y resultados cargados por visitantes no deben contener información personal identificable.
+
+## 7. Seguridad
 
 El archivo `.env` contiene claves privadas: **no lo subas a un repositorio ni lo incluyas en el
 entregable**. Usa `.env.example` como plantilla.

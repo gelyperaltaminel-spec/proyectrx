@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: plataforma-educativa-rayos-x
+    runtime: docker
+    plan: standard
+    rootDir: PROYECTO_RX
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: PUBLICO
+        value: "1"
+      - key: DASH_DEBUG
+        value: "0"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false

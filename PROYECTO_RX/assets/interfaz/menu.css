@@ -1819,3 +1819,72 @@ textarea:focus {
     font-size: 14px;
     color: inherit; /* Hereda el color del texto de la pestaña */
 }
+
+@media (max-width: 700px) {
+    .app-sidebar {
+        position: sticky !important;
+        top: 0 !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        z-index: 1001 !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        padding: 12px 14px 8px !important;
+        overflow: hidden !important;
+        border-right: 0 !important;
+        border-bottom: 1px solid #9CC9B4 !important;
+        box-shadow: 0 4px 18px rgba(47, 107, 87, 0.10) !important;
+    }
+
+    .app-sidebar > div:last-child {
+        display: none !important;
+    }
+
+    .app-menu {
+        display: flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+        width: 100% !important;
+        padding-bottom: 4px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .app-menu > div:first-child,
+    .app-menu > .menu-seccion {
+        display: none !important;
+    }
+
+    .app-menu > a {
+        flex: 0 0 auto !important;
+        width: auto !important;
+    }
+
+    .app-menu .menu-item {
+        width: auto !important;
+        margin: 0 !important;
+        padding: 10px 11px !important;
+    }
+
+    .app-menu .menu-texto {
+        font-size: 12px !important;
+    }
+
+    #contenido-principal.app-main {
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 26px 18px 48px !important;
+        overflow-x: clip !important;
+    }
+
+    .home-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 14px !important;
+    }
+}

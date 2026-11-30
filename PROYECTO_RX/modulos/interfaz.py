@@ -280,7 +280,8 @@ def crear_menu():
             crear_item_menu("fa-solid fa-lungs", "IA · TorchXRayVision", "/paper"),
             html.Div("4 · EVALUACIÓN FINAL", className="menu-seccion"),
             crear_item_menu("fa-solid fa-clipboard-check", "Actividades", "/actividades"),
-        ]
+        ],
+        className="app-menu",
     )
 
 def crear_sidebar():
@@ -315,6 +316,7 @@ def crear_sidebar():
                 },
             ),
         ],
+        className="app-sidebar",
         style=STYLE_SIDEBAR,
     )
 
@@ -543,6 +545,7 @@ def crear_inicio():
             "/paper",
         ),
     ],
+    className="home-grid",
     style={
         "display": "grid",
         "gridTemplateColumns": "repeat(2, minmax(280px, 1fr))",
@@ -1341,6 +1344,7 @@ def crear_layout():
             html.Main(
                 id="contenido-principal",
                 children=crear_inicio(),
+                className="app-main",
                 style=STYLE_CONTENT,
             ),
 

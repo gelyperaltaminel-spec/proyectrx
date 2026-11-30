@@ -63,6 +63,7 @@ app = dash.Dash(
 
 
 app.layout = crear_layout()
+server = app.server
 
 
 registrar_callbacks(app)
@@ -90,4 +91,8 @@ if __name__ == "__main__":
         precargar_indice_en_segundo_plano()
         from modulos.xrv_motor import precargar_en_segundo_plano
         precargar_en_segundo_plano()
-    app.run(debug=debug)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", "8050")),
+        debug=debug,
+    )
