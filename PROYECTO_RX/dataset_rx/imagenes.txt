@@ -1,0 +1,81 @@
+- Brillo y Contraste (Transformación Lineal de Intensidad):
+  * Definición y Fórmula: Operación puntual que modifica la intensidad de cada píxel mediante la ecuación lineal I_out = alpha * I_in + beta, donde alpha controla el contraste (ganancia) y beta controla el brillo (sesgo).
+  * Efecto al aplicar Brillo (beta):
+    - beta > 0: Suma un valor constante a todos los píxeles, aclarando toda la radiografía. Permite ver mejor estructuras en zonas oscuras, pero puede saturar (quemar) las zonas blancas.
+    - beta < 0: Resta un valor constante a todos los píxeles, oscureciendo la imagen general. Útil en placas sobreexpuestas.
+  * Efecto al aplicar Contraste (alpha):
+    - alpha > 1: Amplía el rango dinámico, aumentando la diferencia entre huesos (radiopacos/blancos) y tejidos blandos o aire (radiolúcidos/oscuros).
+    - 0 < alpha < 1: Comprime el rango de grises, volviendo la imagen más plana y uniforme.
+  * Aplicación Práctica: Corrección rápida de visibilidad global en radiografías subexpuestas, sobreexpuestas o con bajo rango dinámico inicial.
+
+- Ecualización GHE (Global Histogram Equalization):
+  * Definición: Método no lineal que redistribuye las frecuencias de intensidad de toda la imagen utilizando la Función de Distribución Acumulada (CDF) del histograma global para abarcar todo el espectro disponible (0 a 255).
+  * Efecto al aplicar en la imagen:
+    - Incrementa de forma abrupta y automática el contraste general de toda la radiografía.
+    - Al operar de manera global, puede amplificar el ruido de fondo (dispersión/grano) y provocar pérdida de detalle por saturación en zonas muy oscuras o muy brillantes.
+  * Aplicación Práctica: Visualización exploratoria rápida en imágenes con histogramas muy estrechos o bajo contraste uniforme.
+
+- Ecualización CLAHE (Contrast Limited Adaptive Histogram Equalization):
+  * Definición: Variante local y controlada de la ecualización de histograma. Divide la radiografía en subregiones o bloques (tiles, ej. 8x8) y ecualiza cada uno por separado aplicando un umbral de recorte (Clip Limit) antes de interpolar los bordes.
+  * Efecto al aplicar en la imagen:
+    - Realza detalles anatómicos ocultos, microestructuras óseas y variaciones sutiles de densidad en tejidos blandos.
+    - El parámetro Clip Limit evita la amplificación excesiva del ruido homogéneo y previene la saturación de zonas blancas o negras, superando las limitaciones del GHE.
+  * Aplicación Práctica: Herramienta de elección en radiología digital para mejorar el contraste local sin perder información en los extremos de intensidad.
+
+- Corrección Gamma (Transformación Ley de Potencia):
+  * Definición y Fórmula: Transformación no lineal definida por I_out = c * (I_in)^gamma (con valores normalizados entre 0 y 1). Modifica principalmente los tonos medios preservando los valores extremos (negro puro y blanco puro).
+  * Efecto según el valor de Gamma:
+    - Gamma < 1 (expansión de sombras): Desplaza los tonos oscuros hacia valores más claros. Permite rescatar detalles anatómicos ocultos en regiones subexpuestas o muy oscuras.
+    - Gamma > 1 (compresión de sombras): Desplaza los tonos claros hacia valores más oscuros. Permite distinguir estructuras internas dentro de zonas muy brillantes o sobreexpuestas.
+    - Gamma = 1: Transformación identidad (no produce cambios en la imagen).
+  * Aplicación Práctica: Ajuste selectivo de luminosidad en zonas oscuras o quemadas sin alterar el balance general de los extremos.
+
+- Filtros de Imagen y Convolución Espacial (Opción Ninguno):
+  * Mecanismo de Operación: Procesamiento espacial mediante convolución entre la imagen original y una matriz de pesos llamada Kernel (ej. 3x3, 5x5, 7x7). Recalcula el valor de cada píxel central en función de su vecindario.
+  * Efecto del tamaño del Kernel:
+    - Kernel pequeño (3x3): Efecto sutil, preserva mayor resolución espacial y detalles finos.
+    - Kernel grande (7x7 o superior): Efecto intenso de suavizado o extracción, con mayor pérdida de detalles finos.
+  * Opción "Ninguno": Bypass completo del filtrado espacial. Mantiene la radiografía original intacta sin alterar los valores de los píxeles, funcionando como imagen de referencia (ground truth) para validación diagnóstica.
+
+- Filtro Gaussiano (Suavizado Lineal):
+  * Definición: Filtro pasa-bajos lineal cuya matriz kernel sigue una distribución normal (campana de Gauss) en 2D, asignando mayor peso a los píxeles cercanos al centro y menor peso a los periféricos según la desviación estándar (sigma).
+  * Efecto al aplicar en la imagen:
+    - Atenúa eficazmente el ruido aleatorio de alta frecuencia (ruido gaussiano o grano cuántico) produciendo transiciones suaves.
+    - Desventaja: Produce desenfoque isotrópico (borrosidad general), difuminando los bordes óseos y reduciendo la nitidez de las estructuras anatómicas.
+  * Aplicación Práctica: Preprocesamiento con valores bajos de kernel/sigma para reducir ruido general antes de aplicar algoritmos de detección de bordes o segmentación.
+
+- Filtro de Mediana (Suavizado No Lineal):
+  * Definición: Operador estadístico no lineal que ordena los valores de intensidad de todos los píxeles dentro de la ventana del kernel y reemplaza el píxel central por el valor mediano (percentil 50).
+  * Efecto al aplicar en la imagen:
+    - Elimina por completo píxeles atípicos aislados (ruido impulsivo o de "sal y pimienta" causado por fallos de detectores o interferencias).
+    - Preserva mucho mejor los bordes escalonados y contornos principales en comparación con el filtro Gaussiano.
+  * Aplicación Práctica: Limpieza de motas blancas o negras puntuales en radiografías digitales manteniendo la integridad geométrica de los huesos.
+
+- Filtro Bilateral (Suavizado Preservador de Bordes):
+  * Definición: Filtro no lineal que combina dos funciones gaussianas: una en el dominio espacial (cercanía física entre píxeles) y otra en el dominio de intensidad (diferencia de brillo/gris entre píxeles).
+  * Efecto al aplicar en la imagen:
+    - Suaviza y elimina el ruido en regiones homogéneas (tejidos blandos, fondos) donde los píxeles tienen intensidades similares.
+    - Detiene el suavizado al detectar un gradiente alto de intensidad (un borde), manteniendo los contornos de huesos, órganos e implantes completamente nítidos.
+  * Aplicación Práctica: Reducción de ruido de alta calidad en imágenes médicas cuando es crítico conservar la nitidez exacta de los límites anatómicos.
+
+- Filtro Sobel (Detección de Bordes por Gradiente):
+  * Definición: Operador diferencial discreto que calcula una aproximación del gradiente de intensidad de la imagen mediante dos kernels ortogonales (Gx para bordes verticales y Gy para bordes horizontales), obteniendo la magnitud G = sqrt(Gx^2 + Gy^2).
+  * Efecto al aplicar en la imagen:
+    - Suprime las regiones de intensidad uniforme (las vuelve negras).
+    - Resalta en tonos blancos o grises brillantes únicamente las zonas de cambio abrupto de densidad, dibujando el contorno y silueta de huesos, prótesis, cavidades y líneas de fractura marcadas.
+  * Aplicación Práctica: Extracción de características estructurales, medición de contornos óseos y segmentación anatómica.
+
+- Guía de Selección y Precauciones en Procesamiento de Imágenes Médicas:
+  * Resumen de Selección por Objetivo:
+    - Aclarar u oscurecer globalmente -> Brillo y Contraste.
+    - Rescatar detalles en sombras o zonas sobreexpuestas -> Corrección Gamma.
+    - Resaltar detalles internos y microestructuras -> Ecualización CLAHE (preferente sobre GHE).
+    - Eliminar ruido general manteniendo bordes nítidos -> Filtro Bilateral.
+    - Eliminar puntos aislados (ruido sal y pimienta) -> Filtro de Mediana.
+    - Suavizar uniformemente antes de segmentar -> Filtro Gaussiano.
+    - Aislar contornos y siluetas -> Filtro Sobel.
+  * Precauciones Clínicas y Técnicas:
+    1. Pérdida de patologías sutiles: Kernels excesivamente grandes en filtros de suavizado (Gaussiano, Mediana, Bilateral) pueden borrar microfracturas, nódulos pequeños o calcificaciones.
+    2. Falsos positivos por artefactos: Un realce de contraste agresivo (especialmente con GHE) puede amplificar el ruido cuántico y simular lesiones o densidades inexistentes.
+    3. Trazabilidad con imagen original: Toda imagen procesada debe contrastarse siempre contra la vista original (opción "Ninguno") para validar que los hallazgos no sean artefactos del algoritmo.
+    4. Alcance diagnóstico: El procesamiento digital de imágenes es una herramienta de apoyo visual y técnico; no reemplaza la interpretación clínica de un especialista.

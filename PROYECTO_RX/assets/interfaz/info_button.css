@@ -1,0 +1,261 @@
+/* ============================================================
+   BOTÓN DE INFORMACIÓN («?») CON GLOBO
+   Se usa en la tarjeta «Controles de procesamiento».
+   ============================================================ */
+
+.rx-info-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+.rx-info-btn {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(47, 107, 87, 0.22);
+    color: #2F6B57;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 22px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease,
+                transform 0.18s ease;
+}
+
+.rx-info-btn:hover {
+    background-color: rgba(47, 107, 87, 0.45);
+    color: #1E3A31;
+    transform: scale(1.08);
+}
+
+.rx-info-btn:focus-visible {
+    outline: 2px solid #2F6B57;
+    outline-offset: 2px;
+}
+
+.rx-info-btn.activo {
+    background-color: #2F6B57;
+    color: #ffffff;
+}
+
+/* Globo */
+.rx-info-popover {
+    display: none;
+    position: absolute;
+    top: -26px;
+    left: 38px;
+    z-index: 1000;
+    width: 440px;
+    max-width: 440px;
+    max-height: 480px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 18px 20px 16px 20px;
+    background-color: rgb(255, 251, 247);
+    border: 1px solid #2F6B57;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(43, 58, 53, 0.22);
+    color: #1E3A31;
+    text-align: left;
+    font-weight: 400;
+    letter-spacing: normal;
+    line-height: 1.5;
+}
+
+.rx-info-wrap.abierto .rx-info-popover {
+    display: block;
+    animation: rx-info-aparecer 0.16s ease-out;
+}
+
+@keyframes rx-info-aparecer {
+    from { opacity: 0; transform: translateX(-6px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Flechita que apunta al botón (se mueve con el scroll del globo
+   porque está pegada al wrapper, no al contenido) */
+.rx-info-wrap .rx-info-flecha {
+    display: none;
+    position: absolute;
+    top: 3px;
+    left: 28px;
+    width: 12px;
+    height: 12px;
+    background-color: rgb(255, 251, 247);
+    border-left: 1px solid #2F6B57;
+    border-bottom: 1px solid #2F6B57;
+    transform: rotate(45deg);
+    z-index: 1001;
+}
+
+.rx-info-wrap.abierto .rx-info-flecha {
+    display: block;
+}
+
+/* Contenido de la ficha */
+.rx-ficha-titulo {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    padding-right: 24px;
+}
+
+.rx-ficha-cerrar {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    color: #2F6B57;
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.rx-ficha-cerrar:hover {
+    background-color: rgba(47, 107, 87, 0.18);
+}
+
+.rx-ficha-etiqueta {
+    margin: 12px 0 4px 0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #2F6B57;
+}
+
+.rx-ficha-texto {
+    margin: 0;
+    font-size: 12.5px;
+}
+
+.rx-ficha-formula {
+    margin: 0;
+    padding: 8px 12px;
+    background-color: rgba(169, 212, 192, 0.30);
+    border-radius: 8px;
+    font-family: "Cambria Math", "Courier New", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.rx-ficha-lista {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 12.5px;
+}
+
+.rx-ficha-lista li {
+    margin-bottom: 2px;
+}
+
+.rx-ficha-variable b {
+    font-family: "Cambria Math", "Courier New", monospace;
+}
+
+.rx-ficha-nota {
+    margin: 14px 0 0 0;
+    padding-top: 10px;
+    border-top: 1px dashed #2F6B57;
+    font-size: 11.5px;
+    color: #2F6B57;
+}
+
+/* Pantallas angostas: el globo ocupa el ancho de la ventana */
+@media (max-width: 820px) {
+    .rx-info-popover {
+        position: fixed;
+        top: 70px;
+        left: 14px;
+        right: 14px;
+        width: auto;
+        max-width: none;
+        max-height: 70vh;
+    }
+
+    .rx-info-wrap .rx-info-flecha {
+        display: none !important;
+    }
+}
+
+/* ============================================================
+   CORRECCIÓN: menu.css define reglas globales con !important para
+   cualquier <button> sin estilo en línea (relleno, degradado, borde,
+   elevación al pasar el mouse). Aquí se anulan solo para estos
+   botones; la especificidad es mayor que la de button:not([style]).
+   ============================================================ */
+
+button.rx-info-btn:not([style]),
+button.rx-ficha-cerrar:not([style]) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    border: none !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    filter: none !important;
+    cursor: pointer !important;
+}
+
+button.rx-info-btn:not([style]) {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    background: rgba(47, 107, 87, 0.22) !important;
+    color: #2F6B57 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+
+button.rx-info-btn:not([style]):hover {
+    background: rgba(47, 107, 87, 0.45) !important;
+    color: #1E3A31 !important;
+    transform: scale(1.08) !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+button.rx-info-btn.activo:not([style]),
+button.rx-info-btn.activo:not([style]):hover {
+    background: #2F6B57 !important;
+    color: #ffffff !important;
+}
+
+button.rx-ficha-cerrar:not([style]) {
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    background: transparent !important;
+    color: #2F6B57 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+}
+
+button.rx-ficha-cerrar:not([style]):hover {
+    background: rgba(47, 107, 87, 0.18) !important;
+    transform: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+/* La flecha del globo se alinea con el centro del botón */
+.rx-info-wrap {
+    height: 22px;
+}

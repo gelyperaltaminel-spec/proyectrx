@@ -1,0 +1,29 @@
+# Interfaz
+dash>=2.17
+plotly
+
+# Procesamiento de imágenes
+numpy
+scipy
+scikit-image
+pillow
+matplotlib
+pydicom
+
+# Asistente IA (Gemini + búsqueda en libros)
+python-dotenv
+google-genai
+google-generativeai
+huggingface_hub
+pypdf
+rank_bm25
+
+# Implementación del paper TorchXRayVision (Cohen et al., MIDL 2022)
+# En Windows/Linux sin GPU se recomienda instalar torch desde el índice CPU:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+torchxrayvision
+
+# Modo publico (compartir por link): compresion de respuestas
+flask-compress
